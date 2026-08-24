@@ -1,0 +1,20 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  build: {
+    target: 'es2022',
+    sourcemap: true,
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          math: ['decimal.js']
+        }
+      }
+    }
+  },
+  test: {
+    include: ['tests/**/*.test.ts'],
+    coverage: { reporter: ['text', 'json-summary'] }
+  }
+});
